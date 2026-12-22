@@ -76,8 +76,19 @@ hosted instance above, or front your worker with Cloudflare Access.
 ## Privacy Policy
 Your Hevy API key and training data pass through only to api.hevyapp.com.
 The stdio/.mcpb versions run entirely on your machine. The hosted instance
-stores only your encrypted OAuth grant and, if you used Sign in with Hevy, your
+stores your encrypted OAuth grant and, if you used Sign in with Hevy, your
 Hevy access/refresh tokens (in Cloudflare Durable Object storage, encrypted at
 rest). Disconnecting revokes the grant; to cut off Hevy access entirely, also
 remove the app from your Hevy account.
-Nothing is logged or shared with third parties.
+
+The hosted instance also logs:
+
+- **Sign-ins:** your user ID (your Hevy user ID, or a hash of your API key) and,
+  if you used Sign in with Hevy, your Hevy username.
+- **Tool usage:** user ID, tool name, success or failure, client app, sign-in
+  method and duration. Kept for 3 months.
+- **Blocked or rate-limited requests:** user ID or IP address.
+
+It does not log tool arguments or your training data. Logs are stored with
+Cloudflare, the hosting provider, and are not shared with anyone else. The
+stdio/.mcpb versions send no usage data.
